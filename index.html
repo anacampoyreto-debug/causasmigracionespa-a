@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Causas de la llegada de la migración a España</title>
+  <style>
+    :root{
+      --bg:#f4f8ff;
+      --bg2:#eef5ff;
+      --card:#ffffff;
+      --text:#1f2d3d;
+      --muted:#5f6f82;
+      --line:#d6e2f1;
+      --primary:#2f6fed;
+      --primary-2:#5b8cff;
+      --accent:#14b8a6;
+      --gold:#f4b740;
+      --ok:#1f9d55;
+      --bad:#d64545;
+      --soft-blue:#eaf2ff;
+      --soft-green:#ebfbf5;
+      --soft-gold:#fff7e8;
+      --soft-pink:#fff0f3;
+      --shadow:0 16px 38px rgba(28, 61, 117, 0.10);
+      --radius-xl:26px;
+      --radius-lg:18px;
+      --radius-md:12px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family: "Segoe UI", Arial, sans-serif;
+      color:var(--text);
+      background:linear-gradient(180deg,var(--bg),var(--bg2));
+      line-height:1.5;
+    }
+
+    .wrap{
+      width:min(1180px, 94%);
+      margin:0 auto;
+      padding:26px 0 40px;
+    }
+
+    .hero{
+      background:linear-gradient(135deg,#ffffff 0%, #eef5ff 60%, #f8fbff 100%);
+      border:1px solid var(--line);
+      border-radius:var(--radius-xl);
+      box-shadow:var(--shadow);
+      padding:28px 24px;
+      margin-bottom:22px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero::after{
+      content:"🌍";
+      position:absolute;
+      right:18px;
+      top:10px;
+      font-size:76px;
+      opacity:.10;
+    }
+
+    h1{
+      margin:0 0 8px;
+      font-size:clamp(1.9rem, 3vw, 3rem);
+      line-height:1.1;
+      color:#17325c;
+    }
+
+    .sub{
+      margin:0;
+      color:var(--muted);
+      font-size:1.05rem;
+      max-width:800px;
+    }
+
+    .topbar{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:12px;
+      margin:18px 0 24px;
+    }
+
+    .stat{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      padding:16px 14px;
+      text-align:center;
+    }
+
+    .stat .num{
+      font-size:1.55rem;
+      font-weight:800;
+      color:var(--primary);
+      margin-bottom:4px;
+    }
+
+    .stat .lab{
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:20px;
+      align-items:start;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius-xl);
+      box-shadow:var(--shadow);
+      padding:20px;
+      margin-bottom:18px;
+    }
+
+    .section-title{
+      margin:0 0 16px;
+      font-size:1.45rem;
+      color:#163766;
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-bottom:16px;
+    }
+
+    .chip{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:999px;
+      padding:8px 12px;
+      font-weight:700;
+      color:#37506d;
+      cursor:pointer;
+      transition:.2s ease;
+      user-select:none;
+    }
+
+    .chip:hover,
+    .chip.active{
+      background:var(--primary);
+      color:#fff;
+      border-color:var(--primary);
+      transform:translateY(-1px);
+    }
+
+    .cause-grid{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:14px;
+    }
+
+    .cause{
+      border:1px solid var(--line);
+      border-radius:20px;
+      overflow:hidden;
+      background:#fff;
+      transition:.2s ease;
+    }
+
+    .cause:hover{
+      transform:translateY(-2px);
+      box-shadow:0 12px 24px rgba(31,45,61,.07);
+    }
+
+    .cause-head{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding:16px 18px;
+      cursor:pointer;
+    }
+
+    .cause-icon{
+      width:52px;
+      height:52px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      font-size:1.45rem;
+      flex:0 0 52px;
+    }
+
+    .c1 .cause-icon{background:var(--soft-blue)}
+    .c2 .cause-icon{background:var(--soft-gold)}
+    .c3 .cause-icon{background:var(--soft-green)}
+    .c4 .cause-icon{background:var(--soft-pink)}
+    .c5 .cause-icon{background:#fff7db}
+
+    .cause-title{
+      margin:0;
+      font-size:1.08rem;
+      color:#18355f;
+    }
+
+    .cause-mini{
+      margin:3px 0 0;
+      color:var(--muted);
+      font-size:.94rem;
+    }
+
+    .arrow{
+      margin-left:auto;
+      font-size:1.2rem;
+      color:var(--primary);
+      transition:transform .2s ease;
+    }
+
+    .cause.open .arrow{
+      transform:rotate(90deg);
+    }
+
+    .cause-body{
+      display:none;
+      padding:0 18px 18px 18px;
+      border-top:1px solid var(--line);
+      background:linear-gradient(180deg,#ffffff 0%, #fbfdff 100%);
+    }
+
+    .cause.open .cause-body{
+      display:block;
+    }
+
+    .cause-body p{
+      margin:14px 0 10px;
+    }
+
+    .example{
+      background:#f8fbff;
+      border:1px dashed #c7d9ee;
+      border-radius:14px;
+      padding:12px 14px;
+      color:#36506b;
+      margin-top:10px;
+    }
+
+    .summary-box{
+      background:linear-gradient(135deg,#f7fbff,#eef6ff);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+      margin-top:12px;
+    }
+
+    .summary-box ul{
+      margin:10px 0 0 18px;
+      padding:0;
+    }
+
+    .summary-box li{margin:6px 0}
+
+    .steps{
+      display:grid;
+      gap:12px;
+    }
+
+    .step{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+      background:#fff;
+    }
+
+    .step strong{
+      color:#18355f;
+    }
+
+    .mini-title{
+      margin:0 0 12px;
+      font-size:1.08rem;
+      color:#18355f;
+    }
+
+    .match-list{
+      display:grid;
+      gap:10px;
+      margin-bottom:14px;
+    }
+
+    .match-item{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+      background:#fff;
+    }
+
+    select, button{
+      font:inherit;
+    }
+
+    select{
+      width:100%;
+      margin-top:8px;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid #c7d6ea;
+      background:white;
+      color:#26415f;
+    }
+
+    .btn{
+      border:none;
+      background:var(--primary);
+      color:#fff;
+      padding:11px 16px;
+      border-radius:12px;
+      cursor:pointer;
+      font-weight:700;
+      transition:.2s ease;
+    }
+
+    .btn:hover{
+      background:#245fce;
+      transform:translateY(-1px);
+    }
+
+    .btn.secondary{
+      background:#eef4ff;
+      color:#204a8f;
+      border:1px solid #cfe0ff;
+    }
+
+    .btnrow{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+
+    .feedback{
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius:12px;
+      font-weight:700;
+      display:none;
+    }
+
+    .feedback.ok{
+      display:block;
+      background:#ebfbf3;
+      color:#13663d;
+      border:1px solid #bfe8d0;
+    }
+
+    .feedback.bad{
+      display:block;
+      background:#fff1f1;
+      color:#9b2b2b;
+      border:1px solid #f0c4c4;
+    }
+
+    .quiz{
+      display:grid;
+      gap:14px;
+    }
+
+    .q{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+      background:#fff;
+    }
+
+    .q p{
+      margin:0 0 10px;
+      font-weight:700;
+      color:#17345d;
+    }
+
+    .opt{
+      display:block;
+      padding:8px 10px;
+      border-radius:10px;
+      cursor:pointer;
+    }
+
+    .opt:hover{
+      background:#f3f8ff;
+    }
+
+    .result{
+      margin-top:14px;
+      padding:14px;
+      border-radius:14px;
+      background:#f8fbff;
+      border:1px solid var(--line);
+      color:#26415f;
+      font-weight:700;
+    }
+
+    .exam-box{
+      border:1px dashed #bfd4ec;
+      background:#f8fbff;
+      border-radius:16px;
+      padding:14px;
+    }
+
+    .exam-box ul{
+      margin:8px 0 0 18px;
+      padding:0;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:.84rem;
+      font-weight:800;
+      margin-bottom:8px;
+      background:#eaf2ff;
+      color:#29589b;
+    }
+
+    .footer-note{
+      margin-top:10px;
+      color:var(--muted);
+      font-size:.94rem;
+    }
+
+    @media (max-width: 930px){
+      .grid{
+        grid-template-columns:1fr;
+      }
+      .topbar{
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 620px){
+      .topbar{
+        grid-template-columns:1fr;
+      }
+      .hero{
+        padding:22px 18px;
+      }
+      .card{
+        padding:16px;
+      }
+      .cause-head{
+        padding:14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <section class="hero">
+      <h1>Causas de la llegada de la migración a España</h1>
+      <p class="sub">
+        Página interactiva para entender de forma clara por qué muchas personas llegan a España.
+        Pulsa, relaciona, comprueba y repasa.
+      </p>
+    </section>
+
+    <section class="topbar">
+      <div class="stat">
+        <div class="num">5</div>
+        <div class="lab">causas principales</div>
+      </div>
+      <div class="stat">
+        <div class="num">1</div>
+        <div class="lab">idea clave: España atrae</div>
+      </div>
+      <div class="stat">
+        <div class="num">2</div>
+        <div class="lab">actividades interactivas</div>
+      </div>
+      <div class="stat">
+        <div class="num">100%</div>
+        <div class="lab">repaso para clase</div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <main>
+        <article class="card">
+          <h2 class="section-title">🔎 Explora las causas</h2>
+
+          <div class="chips">
+            <div class="chip active" data-filter="all">Todas</div>
+            <div class="chip" data-filter="economia">Economía</div>
+            <div class="chip" data-filter="geografia">Geografía</div>
+            <div class="chip" data-filter="cultura">Cultura</div>
+            <div class="chip" data-filter="clima">Clima</div>
+          </div>
+
+          <div class="cause-grid">
+            <div class="cause c1" data-cat="geografia">
+              <div class="cause-head">
+                <div class="cause-icon">🧭</div>
+                <div>
+                  <h3 class="cause-title">1. España forma parte de las corrientes migratorias internacionales</h3>
+                  <p class="cause-mini">España está dentro de las rutas migratorias del mundo.</p>
+                </div>
+                <div class="arrow">▶</div>
+              </div>
+              <div class="cause-body">
+                <p>
+                  Muchas personas migran siguiendo caminos que ya existen entre países y continentes.
+                  España participa en esos movimientos internacionales de población.
+                </p>
+                <div class="example">
+                  <strong>Ejemplo:</strong> si una ruta conecta África, América y Europa, España puede ser país de entrada,
+                  de paso o de destino.
+                </div>
+              </div>
+            </div>
+
+            <div class="cause c2" data-cat="economia">
+              <div class="cause-head">
+                <div class="cause-icon">💰</div>
+                <div>
+                  <h3 class="cause-title">2. Crecimiento económico</h3>
+                  <p class="cause-mini">Más empleo y más oportunidades.</p>
+                </div>
+                <div class="arrow">▶</div>
+              </div>
+              <div class="cause-body">
+                <p>
+                  Cuando un país crece económicamente, puede ofrecer trabajo en sectores como construcción,
+                  turismo, agricultura, cuidados o servicios.
+                </p>
+                <div class="example">
+                  <strong>Idea importante:</strong> si en España hay más posibilidades de encontrar empleo,
+                  más personas deciden venir.
+                </div>
+              </div>
+            </div>
+
+            <div class="cause c3" data-cat="geografia">
+              <div class="cause-head">
+                <div class="cause-icon">🌐</div>
+                <div>
+                  <h3 class="cause-title">3. Posición geográfica estratégica</h3>
+                  <p class="cause-mini">España está entre África, Europa y América.</p>
+                </div>
+                <div class="arrow">▶</div>
+              </div>
+              <div class="cause-body">
+                <p>
+                  España está situada en un lugar clave. Está muy cerca de África y además mantiene
+                  una conexión histórica y geográfica con América.
+                </p>
+                <div class="example">
+                  <strong>Por eso:</strong> España funciona como encrucijada de caminos, es decir,
+                  como un punto importante de llegada y conexión.
+                </div>
+              </div>
+            </div>
+
+            <div class="cause c4" data-cat="cultura">
+              <div class="cause-head">
+                <div class="cause-icon">🗣️</div>
+                <div>
+                  <h3 class="cause-title">4. Factores culturales</h3>
+                  <p class="cause-mini">Lengua, religión y costumbres parecidas, sobre todo con Hispanoamérica.</p>
+                </div>
+                <div class="arrow">▶</div>
+              </div>
+              <div class="cause-body">
+                <p>
+                  Compartir idioma y ciertos rasgos culturales facilita la adaptación.
+                  Muchas personas hispanoamericanas encuentran más fácil vivir en España por la lengua
+                  y por algunas costumbres semejantes.
+                </p>
+                <div class="example">
+                  <strong>Clave:</strong> cuando una persona entiende el idioma y reconoce elementos culturales,
+                  la integración suele ser más sencilla.
+                </div>
+              </div>
+            </div>
+
+            <div class="cause c5" data-cat="clima">
+              <div class="cause-head">
+                <div class="cause-icon">☀️</div>
+                <div>
+                  <h3 class="cause-title">5. Buen clima</h3>
+                  <p class="cause-mini">El clima suave y agradable también atrae población.</p>
+                </div>
+                <div class="arrow">▶</div>
+              </div>
+              <div class="cause-body">
+                <p>
+                  España tiene en muchas zonas temperaturas agradables y bastantes horas de sol.
+                  Eso mejora la sensación de bienestar y la calidad de vida.
+                </p>
+                <div class="example">
+                  <strong>Importante:</strong> el clima no suele ser la única causa, pero sí es un factor que atrae.
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2 class="section-title">🧠 Actividad 1 · Relaciona cada causa con su idea</h2>
+          <div class="match-list">
+            <div class="match-item">
+              <label><strong>A. Crecimiento económico</strong></label>
+              <select data-answer="trabajo">
+                <option value="">Selecciona una opción</option>
+                <option value="idioma">Facilita la integración por lengua y costumbres</option>
+                <option value="trabajo">Ofrece más empleo y oportunidades</option>
+                <option value="sol">Atrae por temperaturas agradables</option>
+                <option value="rutas">Forma parte de movimientos migratorios mundiales</option>
+                <option value="puente">Está entre África, Europa y América</option>
+              </select>
+            </div>
+
+            <div class="match-item">
+              <label><strong>B. Factores culturales</strong></label>
+              <select data-answer="idioma">
+                <option value="">Selecciona una opción</option>
+                <option value="idioma">Facilita la integración por lengua y costumbres</option>
+                <option value="trabajo">Ofrece más empleo y oportunidades</option>
+                <option value="sol">Atrae por temperaturas agradables</option>
+                <option value="rutas">Forma parte de movimientos migratorios mundiales</option>
+                <option value="puente">Está entre África, Europa y América</option>
+              </select>
+            </div>
+
+            <div class="match-item">
+              <label><strong>C. Buen clima</strong></label>
+              <select data-answer="sol">
+                <option value="">Selecciona una opción</option>
+                <option value="idioma">Facilita la integración por lengua y costumbres</option>
+                <option value="trabajo">Ofrece más empleo y oportunidades</option>
+                <option value="sol">Atrae por temperaturas agradables</option>
+                <option value="rutas">Forma parte de movimientos migratorios mundiales</option>
+                <option value="puente">Está entre África, Europa y América</option>
+              </select>
+            </div>
+
+            <div class="match-item">
+              <label><strong>D. Corrientes migratorias internacionales</strong></label>
+              <select data-answer="rutas">
+                <option value="">Selecciona una opción</option>
+                <option value="idioma">Facilita la integración por lengua y costumbres</option>
+                <option value="trabajo">Ofrece más empleo y oportunidades</option>
+                <option value="sol">Atrae por temperaturas agradables</option>
+                <option value="rutas">Forma parte de movimientos migratorios mundiales</option>
+                <option value="puente">Está entre África, Europa y América</option>
+              </select>
+            </div>
+
+            <div class="match-item">
+              <label><strong>E. Posición geográfica estratégica</strong></label>
+              <select data-answer="puente">
+                <option value="">Selecciona una opción</option>
+                <option value="idioma">Facilita la integración por lengua y costumbres</option>
+                <option value="trabajo">Ofrece más empleo y oportunidades</option>
+                <option value="sol">Atrae por temperaturas agradables</option>
+                <option value="rutas">Forma parte de movimientos migratorios mundiales</option>
+                <option value="puente">Está entre África, Europa y América</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="btnrow">
+            <button class="btn" onclick="corregirRelacion()">Corregir actividad</button>
+            <button class="btn secondary" onclick="reiniciarRelacion()">Reiniciar</button>
+          </div>
+
+          <div id="feedbackRelacion" class="feedback"></div>
+        </article>
+
+        <article class="card">
+          <h2 class="section-title">✅ Actividad 2 · Mini test</h2>
+          <div class="quiz">
+            <div class="q">
+              <p>1. ¿Qué causa está relacionada con más empleo y oportunidades?</p>
+              <label class="opt"><input type="radio" name="q1" value="a"> El buen clima</label>
+              <label class="opt"><input type="radio" name="q1" value="b"> El crecimiento económico</label>
+              <label class="opt"><input type="radio" name="q1" value="c"> La religión</label>
+            </div>
+
+            <div class="q">
+              <p>2. ¿Qué factor facilita especialmente la llegada desde Hispanoamérica?</p>
+              <label class="opt"><input type="radio" name="q2" value="a"> La nieve</label>
+              <label class="opt"><input type="radio" name="q2" value="b"> El idioma y las costumbres</label>
+              <label class="opt"><input type="radio" name="q2" value="c"> Las montañas</label>
+            </div>
+
+            <div class="q">
+              <p>3. ¿Por qué la posición geográfica de España es importante?</p>
+              <label class="opt"><input type="radio" name="q3" value="a"> Porque está bien situada entre continentes</label>
+              <label class="opt"><input type="radio" name="q3" value="b"> Porque tiene pocos habitantes</label>
+              <label class="opt"><input type="radio" name="q3" value="c"> Porque no pertenece a Europa</label>
+            </div>
+
+            <div class="q">
+              <p>4. ¿Cuál de estas ideas explica las corrientes migratorias internacionales?</p>
+              <label class="opt"><input type="radio" name="q4" value="a"> Que la gente solo se mueve por el clima</label>
+              <label class="opt"><input type="radio" name="q4" value="b"> Que existen rutas de migración en el mundo</label>
+              <label class="opt"><input type="radio" name="q4" value="c"> Que nadie viaja entre continentes</label>
+            </div>
+
+            <div class="q">
+              <p>5. El buen clima en España...</p>
+              <label class="opt"><input type="radio" name="q5" value="a"> puede ser un factor de atracción</label>
+              <label class="opt"><input type="radio" name="q5" value="b"> impide la migración</label>
+              <label class="opt"><input type="radio" name="q5" value="c"> no tiene ninguna importancia</label>
+            </div>
+          </div>
+
+          <div class="btnrow">
+            <button class="btn" onclick="corregirQuiz()">Ver resultado</button>
+            <button class="btn secondary" onclick="reiniciarQuiz()">Borrar respuestas</button>
+          </div>
+
+          <div id="quizResult" class="result" style="display:none;"></div>
+        </article>
+      </main>
+
+      <aside>
+        <article class="card">
+          <h3 class="mini-title">📌 Resumen súper claro</h3>
+          <div class="summary-box">
+            <strong>España recibe migración por 5 razones principales:</strong>
+            <ul>
+              <li>Forma parte de rutas migratorias del mundo.</li>
+              <li>Ofrece trabajo en etapas de crecimiento económico.</li>
+              <li>Está en una posición geográfica muy importante.</li>
+              <li>Comparte lengua y cultura con muchos migrantes hispanoamericanos.</li>
+              <li>Tiene un clima agradable.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3 class="mini-title">🪜 Cómo explicarlo en clase</h3>
+          <div class="steps">
+            <div class="step"><strong>Paso 1:</strong> España no recibe migración por una sola causa, sino por varias.</div>
+            <div class="step"><strong>Paso 2:</strong> Algunas causas son económicas, otras geográficas, culturales o climáticas.</div>
+            <div class="step"><strong>Paso 3:</strong> Todas juntas hacen que España sea un país atractivo para vivir.</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag">PARA EXAMEN</span>
+          <h3 class="mini-title">📝 Frase modelo a copiar</h3>
+          <div class="exam-box">
+            Las principales causas de la llegada de la migración a España son su participación en las corrientes migratorias internacionales, su crecimiento económico, su posición geográfica estratégica, los factores culturales y el buen clima.
+          </div>
+          <p class="footer-note">
+            Memoriza esta frase y luego desarrolla cada punto con una línea.
+          </p>
+        </article>
+      </aside>
+    </section>
+  </div>
+
+  <script>
+    const causes = document.querySelectorAll('.cause');
+    causes.forEach(cause => {
+      cause.querySelector('.cause-head').addEventListener('click', () => {
+        cause.classList.toggle('open');
+      });
+    });
+
+    const chips = document.querySelectorAll('.chip');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const filter = chip.dataset.filter;
+
+        causes.forEach(cause => {
+          if(filter === 'all' || cause.dataset.cat === filter){
+            cause.style.display = '';
+          }else{
+            cause.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    function corregirRelacion(){
+      const selects = document.querySelectorAll('.match-item select');
+      let aciertos = 0;
+
+      selects.forEach(sel => {
+        if(sel.value === sel.dataset.answer){
+          aciertos++;
+          sel.style.borderColor = '#4caf7a';
+          sel.style.background = '#f0fbf4';
+        }else{
+          sel.style.borderColor = '#d98b8b';
+          sel.style.background = '#fff5f5';
+        }
+      });
+
+      const fb = document.getElementById('feedbackRelacion');
+      if(aciertos === 5){
+        fb.className = 'feedback ok';
+        fb.textContent = '¡Excelente! Has relacionado correctamente las 5 causas.';
+      }else{
+        fb.className = 'feedback bad';
+        fb.textContent = 'Has acertado ' + aciertos + ' de 5. Revisa las opciones marcadas y vuelve a intentarlo.';
+      }
+    }
+
+    function reiniciarRelacion(){
+      const selects = document.querySelectorAll('.match-item select');
+      selects.forEach(sel => {
+        sel.value = '';
+        sel.style.borderColor = '#c7d6ea';
+        sel.style.background = '#fff';
+      });
+
+      const fb = document.getElementById('feedbackRelacion');
+      fb.className = 'feedback';
+      fb.style.display = 'none';
+      fb.textContent = '';
+    }
+
+    function corregirQuiz(){
+      const answers = {
+        q1: 'b',
+        q2: 'b',
+        q3: 'a',
+        q4: 'b',
+        q5: 'a'
+      };
+
+      let score = 0;
+      for(let q in answers){
+        const checked = document.querySelector(`input[name="${q}"]:checked`);
+        if(checked && checked.value === answers[q]){
+          score++;
+        }
+      }
+
+      const box = document.getElementById('quizResult');
+      box.style.display = 'block';
+
+      let mensaje = `Has acertado ${score} de 5. `;
+      if(score === 5){
+        mensaje += 'Dominas muy bien las causas de la llegada de la migración a España.';
+      }else if(score >= 3){
+        mensaje += 'Vas bien, pero conviene repasar una vez más las causas.';
+      }else{
+        mensaje += 'Necesitas repasar las explicaciones y volver a intentarlo.';
+      }
+
+      box.textContent = mensaje;
+    }
+
+    function reiniciarQuiz(){
+      const radios = document.querySelectorAll('input[type="radio"]');
+      radios.forEach(r => r.checked = false);
+
+      const box = document.getElementById('quizResult');
+      box.style.display = 'none';
+      box.textContent = '';
+    }
+  </script>
+</body>
+</html>
